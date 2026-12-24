@@ -81,7 +81,6 @@ const DI = {
 const LEZIONI = [
  "Legge della Caduta: la sabbia va giù.",
  "Legge dello Scivolo: in discesa si corre.",
- "Regola del Piatto: lì la sabbia dorme.",
  "Teorema del Muro: la sabbia non salta.",
  "Scienza degli Scivoli: due discese, una strada.",
  "Prova del Salto: la gravità ti riporta giù.",
@@ -89,13 +88,11 @@ const LEZIONI = [
  "Legge del Peso: il pesante va giù.",
  "Patto della Bilancia: pesi uguali, tutto dritto.",
  "Segreto del Peso: è la gravità che tira.",
- "Teorema della Mela: quello che lasci, cade.",
  "Scienza dei Secchi: pari sabbia, pari peso.",
  "Alchimia dei Colori: giallo e blu, verde!",
  "Legge dei Due Fiumi: cadono insieme.",
  "Regola della Curva: la sabbia segue la linea.",
  "Esperimento Nastro: più ripido, più veloce.",
- "Legge del Tuffo: in fondo la sabbia vola.",
  "Gran Teorema: la gravità vince sempre!"
 ];
 const BUFFI = {
@@ -368,7 +365,7 @@ const SCENE_LEZ = {
   ripido: { tubi: [[80, ''], [260, '']], muri: [[[55, 130], [160, 320]], [[235, 160], [380, 210]]] },
   curva: { tubi: [[80, '']], muri: [[[50, 100], [110, 200], [180, 250], [260, 270], [330, 320]]] }
 };
-const SCELTA = ['cade', 'scivolo', 'piatto', 'muro', 'due', 'cade', 'tetto', 'peso', 'pari', 'peso', 'cade', 'pari', 'fiumi', 'fiumi', 'curva', 'ripido', 'curva', 'due'];
+const SCELTA = ['cade', 'scivolo', 'muro', 'due', 'cade', 'tetto', 'peso', 'pari', 'peso', 'pari', 'fiumi', 'fiumi', 'curva', 'ripido', 'due'];
 function nuovaLez(nome) {
   if (nome === 'peso' || nome === 'pari') return { nome };
   const s = M.nuovo(0, 5); const def = SCENE_LEZ[nome];
