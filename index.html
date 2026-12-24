@@ -349,7 +349,7 @@ async function secchioPieno() {
   await dici(DI.pieno, 'bene'); if (g === giro && fase === 'disegna') await dici(DI.via);
 }
 async function vinto() {
-  const g = ++giro; fase = 'vinto'; tasti(); suona(st.L.tipo === 'camion' ? 'camion' : 'vittoria'); botto = 1; escIntruso(true);
+  const g = ++giro; fase = 'vinto'; tasti(); botto = 1; escIntruso(true);
   await Promise.all([dettoBravo(), attesa(2400)]); if (g !== giro) return;
   lezione(liv);
 }
@@ -403,7 +403,7 @@ function prossimo() {
 }
 function premioFinale() {
   try { localStorage.setItem('sabbia-finita', '1'); } catch (e) {}
-  zitta(); fase = 'finito'; suona('vittoria'); botto = 1;
+  zitta(); fase = 'finito'; botto = 1;
   // badge.js si carica dopo il gioco: senza il BADGE il premio restava senza disegno e andava in errore
   const mostra = () => { const b = window.BADGE && window.BADGE.find(x => x[0] === 'sabbia'); if (b && window.PREMIAZIONE) window.PREMIAZIONE(b, HOME_URL); };
   if (window.BADGE) return mostra();
