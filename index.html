@@ -404,7 +404,10 @@ function prossimo() {
 function premioFinale() {
   try { localStorage.setItem('sabbia-finita', '1'); } catch (e) {}
   zitta(); fase = 'finito'; suona('vittoria'); botto = 1;
-  if (window.PREMIAZIONE) window.PREMIAZIONE(window.BADGE && window.BADGE.find(b => b[0] === 'sabbia'), HOME_URL);
+  // badge.js si carica dopo il gioco: senza il BADGE il premio restava senza disegno e andava in errore
+  const mostra = () => { const b = window.BADGE && window.BADGE.find(x => x[0] === 'sabbia'); if (b && window.PREMIAZIONE) window.PREMIAZIONE(b, HOME_URL); };
+  if (window.BADGE) return mostra();
+  const s = document.createElement('script'); s.src = HOME_URL + 'badge.js'; s.onload = mostra; document.head.appendChild(s);
 }
 window.PREMIAZIONE = function (b) {
   if ($('premio')) return true;
